@@ -1,0 +1,87 @@
+{
+  "seed": 2026,
+  "start": "2026-06-01T00:00:00Z",
+  "orders_per_day": 3000,
+  "users": 1800,
+  "periods_days": {
+    "train": [0, 27],
+    "validation": [28, 34],
+    "test": [35, 41],
+    "replay": [42, 61]
+  },
+  "snapshots": {
+    "train_as_of": "2026-06-29T00:00:00Z",
+    "validation_as_of": "2026-07-14T00:00:00Z",
+    "test_as_of": "2026-08-10T00:00:00Z",
+    "replay_as_of": "2026-08-10T00:00:00Z",
+    "replay_early_as_of": "2026-08-03T00:00:00Z"
+  },
+  "labels": {
+    "cohort_days": 7,
+    "arrival_extra_hours": 1,
+    "arrival_lag_minutes_max": 50
+  },
+  "decision_delay_seconds": 10,
+  "load_events": {
+    "first_arrival_seconds": 5,
+    "first_noise_std": 0.05,
+    "exact_arrival_hours": 2
+  },
+  "truth": {
+    "base_hours": 12.0,
+    "km_hours": 0.04,
+    "load_hours": 18.0,
+    "rain_hours": 6.0,
+    "noise_std_hours": 3.0,
+    "min_hours": 1.0,
+    "max_hours": 168.0
+  },
+  "inputs": {
+    "distance_km": [0.0, 1000.0],
+    "load": [0.0, 1.0],
+    "rain_prob": 0.2,
+    "warehouses": ["A", "B", "C"],
+    "prior_orders_poisson_mean": 4
+  },
+  "far_route_km": 600,
+  "evaluation": {
+    "bootstrap_reps": 1000,
+    "interval_level": 0.9
+  },
+  "release": {
+    "orders_per_minute": 3000,
+    "stages": {"shadow_minutes": 3, "canary5_minutes": 4, "canary50_minutes": 4, "full_minutes": 4},
+    "error_limit_pct": 1.0,
+    "p95_limit_ms": 100.0,
+    "min_requests_in_window": 1000,
+    "consecutive_windows": 2,
+    "healthy_latency_ms": {"v1": 8.0, "v2": 8.5},
+    "faults": {
+      "error_minutes": [9, 13],
+      "error_rate": 0.04,
+      "latency_minutes": [12, 15],
+      "latency_ms": 180.0
+    }
+  },
+  "service": {
+    "load_timeout_s": 0.02,
+    "max_queue": 32,
+    "target_rps": 20
+  },
+  "monitoring": {
+    "window_orders": 3000,
+    "psi_threshold": 0.25,
+    "error_limit_pct": 1.0,
+    "missing_limit_pct": 1.0,
+    "mae_shift_tolerance_hours": 1.0
+  },
+  "incident": {
+    "contract_break_days": [45, 47],
+    "composition_shift_from_day": 50,
+    "shifted_distance_km": [500.0, 1000.0]
+  },
+  "retrain": {
+    "mae_tolerance_hours": 0.05,
+    "schedule": "monthly, first Monday; or PSI > 0.25 on two consecutive daily windows"
+  }
+}

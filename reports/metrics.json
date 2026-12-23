@@ -1,0 +1,935 @@
+{
+  "quick": false,
+  "code_version": "unknown",
+  "config_hash": "d21a6b176bc1edb47034bd7a9d5b8d996931988b221d941b17c10a87bf31ab7e",
+  "data_checksums": {
+    "expected": {
+      "orders.csv": "fc9d74b001db674a990e7920a9dec6843460da872f1542de7aea8fdf2275d3dc",
+      "load_events.csv": "1c61ee9f4e5ad7eea6efeb4955a14a3a142de54077a200252e2710277c581529"
+    },
+    "actual": {
+      "orders.csv": "fc9d74b001db674a990e7920a9dec6843460da872f1542de7aea8fdf2275d3dc",
+      "load_events.csv": "1c61ee9f4e5ad7eea6efeb4955a14a3a142de54077a200252e2710277c581529"
+    },
+    "match": true
+  },
+  "splits": {
+    "train": {
+      "days": [
+        0,
+        27
+      ],
+      "rows": 78684,
+      "excluded_immature": 5316,
+      "as_of": "2026-06-29T00:00:00Z",
+      "first_order_at": "2026-06-01 00:00:51.471882914+00:00",
+      "last_order_at": "2026-06-28 13:42:23.060891895+00:00"
+    },
+    "validation": {
+      "days": [
+        28,
+        34
+      ],
+      "rows": 21000,
+      "excluded_immature": 0,
+      "as_of": "2026-07-14T00:00:00Z",
+      "first_order_at": "2026-06-29 00:00:29.709551347+00:00",
+      "last_order_at": "2026-07-05 23:59:26.876482494+00:00"
+    },
+    "test": {
+      "days": [
+        35,
+        41
+      ],
+      "rows": 21000,
+      "excluded_immature": 0,
+      "as_of": "2026-08-10T00:00:00Z",
+      "first_order_at": "2026-07-06 00:00:01.720435903+00:00",
+      "last_order_at": "2026-07-12 23:58:05.739162015+00:00"
+    },
+    "replay": {
+      "days": [
+        42,
+        61
+      ],
+      "rows": 60000,
+      "excluded_immature": 0,
+      "as_of": "2026-08-10T00:00:00Z",
+      "first_order_at": "2026-07-13 00:00:22.204658900+00:00",
+      "last_order_at": "2026-08-01 23:59:51.812913820+00:00"
+    }
+  },
+  "evaluation": {
+    "ladder": [
+      {
+        "model": "constant",
+        "select_mae_hours": 11.004608527284212,
+        "test_mae_hours": 11.048999614154086,
+        "test_underestimation_hours": 5.727683606898204,
+        "test_rmse_hours": 13.239234044542536,
+        "test_n": 21000
+      },
+      {
+        "model": "linear",
+        "select_mae_hours": 2.495912491413431,
+        "test_mae_hours": 2.4875232574194497,
+        "test_underestimation_hours": 1.2626767006902266,
+        "test_rmse_hours": 3.121630130267041,
+        "test_n": 21000
+      },
+      {
+        "model": "boosting",
+        "select_mae_hours": 2.506831407720267,
+        "test_mae_hours": 2.497747132581793,
+        "test_underestimation_hours": 1.269228612828133,
+        "test_rmse_hours": 3.13343950546051,
+        "test_n": 21000
+      }
+    ],
+    "chosen": "linear",
+    "reason": "lowest MAE on the selection half of validation; test opened once afterwards",
+    "bootstrap_difference_vs_constant": {
+      "difference_mae_hours": -8.561476356734637,
+      "ci_low": -8.66035921045342,
+      "ci_high": -8.475917071861973,
+      "groups": 7,
+      "reps": 1000
+    },
+    "slices": {
+      "far_route": {
+        "n": 8425,
+        "mae_hours": 2.476508481711141,
+        "underestimation_hours": 1.2525904479884409,
+        "overestimation_hours": 1.2239180337227005,
+        "rmse_hours": 3.1085225821093543
+      },
+      "near_route": {
+        "n": 12575,
+        "mae_hours": 2.494902938162391,
+        "underestimation_hours": 1.2694342894785005,
+        "overestimation_hours": 1.2254686486838906,
+        "rmse_hours": 3.130381223522994
+      },
+      "rain": {
+        "n": 4157,
+        "mae_hours": 2.4767973830112804,
+        "underestimation_hours": 1.34075508149682,
+        "overestimation_hours": 1.1360423015144603,
+        "rmse_hours": 3.13136053777544
+      },
+      "no_rain": {
+        "n": 16843,
+        "mae_hours": 2.490170497217274,
+        "underestimation_hours": 1.2434062720840988,
+        "overestimation_hours": 1.2467642251331748,
+        "rmse_hours": 3.1192239101147243
+      },
+      "warehouse_A": {
+        "n": 6994,
+        "mae_hours": 2.5096328348404664,
+        "underestimation_hours": 1.3001866983871528,
+        "overestimation_hours": 1.2094461364533136,
+        "rmse_hours": 3.1392539602658283
+      },
+      "warehouse_B": {
+        "n": 7025,
+        "mae_hours": 2.4876887202769007,
+        "underestimation_hours": 1.236569770543911,
+        "overestimation_hours": 1.2511189497329895,
+        "rmse_hours": 3.1247535854056605
+      },
+      "warehouse_C": {
+        "n": 6981,
+        "mae_hours": 2.4652060018606194,
+        "underestimation_hours": 1.2513683294519466,
+        "overestimation_hours": 1.2138376724086732,
+        "rmse_hours": 3.100708816998208
+      }
+    },
+    "interval": {
+      "level": 0.9,
+      "coverage": 0.8971428571428571,
+      "mean_width_hours": 10.199161573966853,
+      "lower_miss_rate": 0.05061904761904762,
+      "upper_miss_rate": 0.052238095238095236
+    },
+    "interval_calibration_rows": 9000,
+    "selection_rows": 12000,
+    "validation_rows": 21000
+  },
+  "release": {
+    "healthy": {
+      "outcome": "promoted",
+      "events": [],
+      "insufficient_candidate_windows": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "shadow_mean_abs_diff_hours": [
+        0.2595,
+        0.2633,
+        0.2604
+      ]
+    },
+    "errors": {
+      "outcome": "rolled_back",
+      "events": [
+        {
+          "type": "rollback",
+          "minute": 10,
+          "reasons": [
+            "error_rate"
+          ],
+          "rule": "two consecutive windows with >= min requests outside limits",
+          "min_requests_in_window": 1000,
+          "observations": {
+            "n": 1558,
+            "errors": 58,
+            "error_pct": 3.7227214377406934,
+            "p95_ms": 11.330228785518557
+          },
+          "active_version": "v1"
+        },
+        {
+          "type": "recovery_confirmed",
+          "minute": 12,
+          "observations": {
+            "n": 3000,
+            "errors": 0,
+            "error_pct": 0.0,
+            "p95_ms": 10.862936468562111
+          }
+        }
+      ],
+      "insufficient_candidate_windows": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "shadow_mean_abs_diff_hours": [
+        0.2595,
+        0.2633,
+        0.2604
+      ]
+    },
+    "latency": {
+      "outcome": "rolled_back",
+      "events": [
+        {
+          "type": "rollback",
+          "minute": 13,
+          "reasons": [
+            "latency_p95"
+          ],
+          "rule": "two consecutive windows with >= min requests outside limits",
+          "min_requests_in_window": 1000,
+          "observations": {
+            "n": 3000,
+            "errors": 0,
+            "error_pct": 0.0,
+            "p95_ms": 180.0
+          },
+          "active_version": "v1"
+        },
+        {
+          "type": "recovery_confirmed",
+          "minute": 15,
+          "observations": {
+            "n": 3000,
+            "errors": 0,
+            "error_pct": 0.0,
+            "p95_ms": 10.846403990173712
+          }
+        }
+      ],
+      "insufficient_candidate_windows": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "shadow_mean_abs_diff_hours": [
+        0.2595,
+        0.2633,
+        0.2604
+      ]
+    },
+    "artifact_set_after_rollback": {
+      "active_version": "linear-unknown",
+      "compatible": true,
+      "same_bundle_object": true,
+      "model_and_transformer_from_one_bundle": true
+    }
+  },
+  "monitoring": {
+    "windows": [
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.0032427222742911505,
+        "rain_share": 0.18633333333333332,
+        "data_quality": false,
+        "drift": false,
+        "window": 0,
+        "orders_seen": 3000,
+        "day": 42
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.0013327915465300196,
+        "rain_share": 0.18933333333333333,
+        "data_quality": false,
+        "drift": false,
+        "window": 1,
+        "orders_seen": 6000,
+        "day": 43
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.000727239751155267,
+        "rain_share": 0.195,
+        "data_quality": false,
+        "drift": false,
+        "window": 2,
+        "orders_seen": 9000,
+        "day": 44
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 97.26666666666667,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.0017995790532531347,
+        "rain_share": 0.207,
+        "data_quality": true,
+        "drift": false,
+        "window": 3,
+        "orders_seen": 12000,
+        "day": 45
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 97.89999999999999,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.004486228046023915,
+        "rain_share": 0.18866666666666668,
+        "data_quality": true,
+        "drift": false,
+        "window": 4,
+        "orders_seen": 15000,
+        "day": 46
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 97.5,
+        "missing_feature_pct": 100.0,
+        "psi_distance": 0.002208016713925035,
+        "rain_share": NaN,
+        "data_quality": true,
+        "drift": false,
+        "window": 5,
+        "orders_seen": 18000,
+        "day": 47
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.004953516488373694,
+        "rain_share": 0.21833333333333332,
+        "data_quality": false,
+        "drift": false,
+        "window": 6,
+        "orders_seen": 21000,
+        "day": 48
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 0.002488579315600504,
+        "rain_share": 0.20966666666666667,
+        "data_quality": false,
+        "drift": false,
+        "window": 7,
+        "orders_seen": 24000,
+        "day": 49
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.5443094164891393,
+        "rain_share": 0.196,
+        "data_quality": false,
+        "drift": true,
+        "window": 8,
+        "orders_seen": 27000,
+        "day": 50
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.5452930035184393,
+        "rain_share": 0.19366666666666665,
+        "data_quality": false,
+        "drift": true,
+        "window": 9,
+        "orders_seen": 30000,
+        "day": 51
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.5419229418056344,
+        "rain_share": 0.20566666666666666,
+        "data_quality": false,
+        "drift": true,
+        "window": 10,
+        "orders_seen": 33000,
+        "day": 52
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.5434371149822708,
+        "rain_share": 0.19633333333333333,
+        "data_quality": false,
+        "drift": true,
+        "window": 11,
+        "orders_seen": 36000,
+        "day": 53
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.542015402284506,
+        "rain_share": 0.19866666666666666,
+        "data_quality": false,
+        "drift": true,
+        "window": 12,
+        "orders_seen": 39000,
+        "day": 54
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.543717390314915,
+        "rain_share": 0.19633333333333333,
+        "data_quality": false,
+        "drift": true,
+        "window": 13,
+        "orders_seen": 42000,
+        "day": 55
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.541885603630586,
+        "rain_share": 0.20533333333333334,
+        "data_quality": false,
+        "drift": true,
+        "window": 14,
+        "orders_seen": 45000,
+        "day": 56
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.539912001065734,
+        "rain_share": 0.19333333333333333,
+        "data_quality": false,
+        "drift": true,
+        "window": 15,
+        "orders_seen": 48000,
+        "day": 57
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.5410017703609022,
+        "rain_share": 0.19333333333333333,
+        "data_quality": false,
+        "drift": true,
+        "window": 16,
+        "orders_seen": 51000,
+        "day": 58
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.54182678282335,
+        "rain_share": 0.20166666666666666,
+        "data_quality": false,
+        "drift": true,
+        "window": 17,
+        "orders_seen": 54000,
+        "day": 59
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.540256730133045,
+        "rain_share": 0.19366666666666665,
+        "data_quality": false,
+        "drift": true,
+        "window": 18,
+        "orders_seen": 57000,
+        "day": 60
+      },
+      {
+        "n": 3000,
+        "contract_violation_pct": 0.0,
+        "missing_feature_pct": 0.0,
+        "psi_distance": 3.542955218784145,
+        "rain_share": 0.20766666666666667,
+        "data_quality": false,
+        "drift": true,
+        "window": 19,
+        "orders_seen": 60000,
+        "day": 61
+      }
+    ],
+    "actions": [
+      {
+        "signal": "data_quality",
+        "window": 3,
+        "observations": 12000,
+        "action": "hold release; fix the feature contract at the source; drop window from training"
+      },
+      {
+        "signal": "data_quality",
+        "window": 4,
+        "observations": 15000,
+        "action": "hold release; fix the feature contract at the source; drop window from training"
+      },
+      {
+        "signal": "data_quality",
+        "window": 5,
+        "observations": 18000,
+        "action": "hold release; fix the feature contract at the source; drop window from training"
+      },
+      {
+        "signal": "drift",
+        "window": 8,
+        "observations": 27000,
+        "action": "verify inputs (contract intact), then check mature cohorts before retraining"
+      }
+    ],
+    "shifted_period": {
+      "n": 36000,
+      "mae_hours": 2.4954311026175886,
+      "underestimation_hours": 1.2506608878839998,
+      "overestimation_hours": 1.244770214733589,
+      "rmse_hours": 3.1260988342643223
+    },
+    "stable_period_after_contract_fix": {
+      "n": 6000,
+      "mae_hours": 2.460115625570303,
+      "underestimation_hours": 1.225939136699368,
+      "overestimation_hours": 1.234176488870935,
+      "rmse_hours": 3.090220516680394
+    },
+    "mae_change_hours": 0.03531547704728544,
+    "far_route_shifted": {
+      "n": 28786,
+      "mae_hours": 2.500742647896585,
+      "underestimation_hours": 1.2448997604067067,
+      "overestimation_hours": 1.2558428874898786,
+      "rmse_hours": 3.1324290461584465
+    },
+    "decision": "quality_within_tolerance",
+    "cohorts": [
+      {
+        "cohort": "2026-07-13",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4887886204287644
+      },
+      {
+        "cohort": "2026-07-14",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4647396521665064
+      },
+      {
+        "cohort": "2026-07-15",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.481337519300307
+      },
+      {
+        "cohort": "2026-07-16",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.495812265670751
+      },
+      {
+        "cohort": "2026-07-17",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4808212483247543
+      },
+      {
+        "cohort": "2026-07-18",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.488978282642678
+      },
+      {
+        "cohort": "2026-07-19",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4831328926509157
+      },
+      {
+        "cohort": "2026-07-20",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.437098358489691
+      },
+      {
+        "cohort": "2026-07-21",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.462125988629931
+      },
+      {
+        "cohort": "2026-07-22",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.501412258829413
+      },
+      {
+        "cohort": "2026-07-23",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4307090774962536
+      },
+      {
+        "cohort": "2026-07-24",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.5571724545963583
+      },
+      {
+        "cohort": "2026-07-25",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.524758497070315
+      },
+      {
+        "cohort": "2026-07-26",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4733472618507526
+      },
+      {
+        "cohort": "2026-07-27",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4803737926887774
+      },
+      {
+        "cohort": "2026-07-28",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.529223225196641
+      },
+      {
+        "cohort": "2026-07-29",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.512787929541041
+      },
+      {
+        "cohort": "2026-07-30",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4875156654988535
+      },
+      {
+        "cohort": "2026-07-31",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.448774179329311
+      },
+      {
+        "cohort": "2026-08-01",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.5369729006834185
+      }
+    ],
+    "early_cohorts": [
+      {
+        "cohort": "2026-07-13",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4887886204287644
+      },
+      {
+        "cohort": "2026-07-14",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4647396521665064
+      },
+      {
+        "cohort": "2026-07-15",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.481337519300307
+      },
+      {
+        "cohort": "2026-07-16",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.495812265670751
+      },
+      {
+        "cohort": "2026-07-17",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4808212483247543
+      },
+      {
+        "cohort": "2026-07-18",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.488978282642678
+      },
+      {
+        "cohort": "2026-07-19",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4831328926509157
+      },
+      {
+        "cohort": "2026-07-20",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.437098358489691
+      },
+      {
+        "cohort": "2026-07-21",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.462125988629931
+      },
+      {
+        "cohort": "2026-07-22",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.501412258829413
+      },
+      {
+        "cohort": "2026-07-23",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4307090774962536
+      },
+      {
+        "cohort": "2026-07-24",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.5571724545963583
+      },
+      {
+        "cohort": "2026-07-25",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.524758497070315
+      },
+      {
+        "cohort": "2026-07-26",
+        "n": 3000,
+        "known": 3000,
+        "status": "ready",
+        "mae_hours": 2.4733472618507526
+      },
+      {
+        "cohort": "2026-07-27",
+        "n": 3000,
+        "known": 3000,
+        "status": "immature",
+        "mae_hours": NaN
+      },
+      {
+        "cohort": "2026-07-28",
+        "n": 3000,
+        "known": 3000,
+        "status": "immature",
+        "mae_hours": NaN
+      },
+      {
+        "cohort": "2026-07-29",
+        "n": 3000,
+        "known": 3000,
+        "status": "immature",
+        "mae_hours": NaN
+      },
+      {
+        "cohort": "2026-07-30",
+        "n": 3000,
+        "known": 3000,
+        "status": "immature",
+        "mae_hours": NaN
+      },
+      {
+        "cohort": "2026-07-31",
+        "n": 3000,
+        "known": 2616,
+        "status": "immature",
+        "mae_hours": NaN
+      },
+      {
+        "cohort": "2026-08-01",
+        "n": 3000,
+        "known": 1022,
+        "status": "immature",
+        "mae_hours": NaN
+      }
+    ]
+  },
+  "benchmark": {
+    "note": "measured on the measurement machine; on another machine the numbers will differ",
+    "machine": {
+      "cpu_count": 6
+    },
+    "warmup": 200,
+    "timer_boundaries": {
+      "model_only": "frame -> sklearn transform -> predict (single order, in-process)",
+      "service_testclient": "full TestClient call: validation, feature store wait, handler, JSON",
+      "load": "client-side wall time of full TestClient calls at fixed request rate"
+    },
+    "model_only": {
+      "before_sklearn_pipeline": {
+        "median_ms": 5.91705,
+        "p95_ms": 6.8234949999999985,
+        "p99_ms": 7.881175999999998,
+        "mean_ms": 6.018110233333333,
+        "repeats": 3000
+      },
+      "after_folded_linear": {
+        "median_ms": 0.4015,
+        "p95_ms": 0.5622449999999998,
+        "p99_ms": 0.7549179999999972,
+        "mean_ms": 0.4199786333333333,
+        "repeats": 3000
+      }
+    },
+    "service_testclient": {
+      "before": {
+        "median_ms": 10.341500048525631,
+        "p95_ms": 11.069530097302048,
+        "p99_ms": 17.622955841943607,
+        "mean_ms": 10.550709830907484,
+        "repeats": 600
+      },
+      "after": {
+        "median_ms": 4.764950019307435,
+        "p95_ms": 5.571315146517008,
+        "p99_ms": 7.59679913520812,
+        "mean_ms": 4.875973003994052,
+        "repeats": 600
+      }
+    },
+    "parity_max_abs_hours": 0.0,
+    "load": {
+      "target_rps": 20,
+      "seconds": 30,
+      "requests": 600,
+      "ok": 600,
+      "rejected": 0,
+      "achieved_rps": 19.98737244440755,
+      "median_ms": 19.211750011891127,
+      "p95_ms": 20.403390168212354,
+      "p99_ms": 23.512521979864673,
+      "mean_ms": 19.310091658262536,
+      "repeats": 600
+    }
+  },
+  "retraining": {
+    "candidate": "linear",
+    "current_metrics": {
+      "n": 21000,
+      "mae_hours": 2.4875232574194497,
+      "underestimation_hours": 1.2626767006902266,
+      "overestimation_hours": 1.2248465567292226,
+      "rmse_hours": 3.121630130267041
+    },
+    "candidate_metrics": {
+      "n": 21000,
+      "mae_hours": 2.4871660973709955,
+      "underestimation_hours": 1.258213598104445,
+      "overestimation_hours": 1.228952499266551,
+      "rmse_hours": 3.121081123984397
+    },
+    "difference": {
+      "difference_mae_hours": -0.0003571600484542081,
+      "ci_low": -0.0007139620159128945,
+      "ci_high": -2.4958893034853986e-05,
+      "groups": 7,
+      "reps": 200
+    },
+    "tolerance_mae_hours": 0.05,
+    "decision": "promote",
+    "train_rows": 99684,
+    "test_rows": 21000
+  },
+  "artifact_files": [
+    "boosting.joblib",
+    "constant.joblib",
+    "linear.joblib"
+  ]
+}

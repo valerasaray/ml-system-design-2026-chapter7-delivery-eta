@@ -1,0 +1,27 @@
+{
+  "active_version": "linear-unknown",
+  "code_version": "unknown",
+  "config_hash": "d21a6b176bc1edb47034bd7a9d5b8d996931988b221d941b17c10a87bf31ab7e",
+  "data_checksums": {
+    "expected": {
+      "orders.csv": "fc9d74b001db674a990e7920a9dec6843460da872f1542de7aea8fdf2275d3dc",
+      "load_events.csv": "1c61ee9f4e5ad7eea6efeb4955a14a3a142de54077a200252e2710277c581529"
+    },
+    "actual": {
+      "orders.csv": "fc9d74b001db674a990e7920a9dec6843460da872f1542de7aea8fdf2275d3dc",
+      "load_events.csv": "1c61ee9f4e5ad7eea6efeb4955a14a3a142de54077a200252e2710277c581529"
+    },
+    "match": true
+  },
+  "train_rows": 78684,
+  "interval": {
+    "lower": -5.0671691299384625,
+    "upper": 5.131992444028393,
+    "level": 0.9
+  },
+  "files": [
+    "boosting.joblib",
+    "constant.joblib",
+    "linear.joblib"
+  ]
+}

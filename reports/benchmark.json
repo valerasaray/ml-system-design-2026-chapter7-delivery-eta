@@ -1,0 +1,58 @@
+{
+  "note": "measured on the measurement machine; on another machine the numbers will differ",
+  "machine": {
+    "cpu_count": 6
+  },
+  "warmup": 200,
+  "timer_boundaries": {
+    "model_only": "frame -> sklearn transform -> predict (single order, in-process)",
+    "service_testclient": "full TestClient call: validation, feature store wait, handler, JSON",
+    "load": "client-side wall time of full TestClient calls at fixed request rate"
+  },
+  "model_only": {
+    "before_sklearn_pipeline": {
+      "median_ms": 5.91705,
+      "p95_ms": 6.8234949999999985,
+      "p99_ms": 7.881175999999998,
+      "mean_ms": 6.018110233333333,
+      "repeats": 3000
+    },
+    "after_folded_linear": {
+      "median_ms": 0.4015,
+      "p95_ms": 0.5622449999999998,
+      "p99_ms": 0.7549179999999972,
+      "mean_ms": 0.4199786333333333,
+      "repeats": 3000
+    }
+  },
+  "service_testclient": {
+    "before": {
+      "median_ms": 10.341500048525631,
+      "p95_ms": 11.069530097302048,
+      "p99_ms": 17.622955841943607,
+      "mean_ms": 10.550709830907484,
+      "repeats": 600
+    },
+    "after": {
+      "median_ms": 4.764950019307435,
+      "p95_ms": 5.571315146517008,
+      "p99_ms": 7.59679913520812,
+      "mean_ms": 4.875973003994052,
+      "repeats": 600
+    }
+  },
+  "parity_max_abs_hours": 0.0,
+  "load": {
+    "target_rps": 20,
+    "seconds": 30,
+    "requests": 600,
+    "ok": 600,
+    "rejected": 0,
+    "achieved_rps": 19.98737244440755,
+    "median_ms": 19.211750011891127,
+    "p95_ms": 20.403390168212354,
+    "p99_ms": 23.512521979864673,
+    "mean_ms": 19.310091658262536,
+    "repeats": 600
+  }
+}
